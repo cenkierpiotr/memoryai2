@@ -122,7 +122,7 @@ export function Settings({ onLogout }: Props) {
             <h2>API Base URL</h2>
             <input value={apiBase} onChange={e => setApiBaseState(e.target.value)} placeholder="/v1" style={{ width: '100%', marginBottom: 6 }} />
             <div style={{ fontSize: 12, color: 'var(--text3)' }}>
-              Default: <code>/v1</code>. For remote: <code>https://your-memoryai-server.example.com/v1</code>
+              Default: <code>/v1</code>. For remote: <code>https://&lt;your-server&gt;/v1</code>
             </div>
           </div>
           <button className="btn btn-primary" onClick={handleSaveConnection}>{connSaved ? '✓ Saved' : 'Save Connection'}</button>

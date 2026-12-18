@@ -729,7 +729,7 @@ tailscale funnel --bg 3001
 Po uruchomieniu tych poleceń, twój serwer MemoryAI jest dostępny pod adresem:
 
 ```
-https://your-memoryai-server.example.com/mcp
+https://your-device.example.ts.net/mcp
 ```
 
 Użyj tego URL zamiast `http://localhost:3001/mcp` we wszystkich konfiguracjach IDE. TLS jest terminowany przez infrastrukturę Tailscale — nie potrzeba zarządzania certyfikatami.

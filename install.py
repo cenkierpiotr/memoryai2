@@ -10,7 +10,7 @@ Usage:
   python3 install-memoryai.py --list    # list detected IDEs without writing
 
 One-liner:
-  curl -sL https://your-memoryai-server.example.com/install.py | python3
+  python3 install-memoryai.py          # pobierz plik i uruchom lokalnie
 """
 
 import os, sys, json, platform, shutil, urllib.request, urllib.error
@@ -18,8 +18,8 @@ from pathlib import Path
 
 # ─── Config ───────────────────────────────────────────────────────────────────
 VERSION  = "1.1"
-MCP_URL  = "https://your-memoryai-server.example.com/mcp"
-TOKEN    = "Bearer YOUR_API_KEY_HERE"
+MCP_URL  = os.environ.get("MEMORYAI_MCP_URL", "http://localhost:3333/mcp")
+TOKEN    = "Bearer " + os.environ.get("MEMORYAI_TOKEN", "<your-token-here>")
 OS_NAME  = platform.system()   # "Linux", "Darwin", "Windows"
 HOME     = Path.home()
 FORCE    = "--force" in sys.argv
@@ -255,7 +255,7 @@ def main():
     if not test_connection():
         print(f"\n{R}Server unreachable.{X}")
         print(f"  • Make sure you're on the Tailscale network")
-        print(f"  • Or check: https://your-memoryai-server.example.com/mcp\n")
+        print(f"  • Or check: your MEMORYAI_MCP_URL endpoint\n")
         sys.exit(1)
 
     if CHECK:
